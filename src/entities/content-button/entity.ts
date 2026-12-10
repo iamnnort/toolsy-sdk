@@ -7,6 +7,7 @@ import { EnumBuilder } from '../__enum';
 import { NumberBuilder } from '../__number';
 import { ContentBuilder } from '../content/builder';
 import { ContentButtonBuilder } from './builder';
+import { ContentButtonMetricBuilder } from '../content-button-metric/builder';
 import { Visit } from '../visit/type';
 import { Client } from '../client/type';
 
@@ -110,5 +111,9 @@ export class ContentButtonEntity extends EntityEntity<ContentButton, ContentButt
 
   getSourceContentButton() {
     return ContentButtonBuilder.make(this.entity.sourceContentButton, this.dto);
+  }
+
+  getContentButtonMetric() {
+    return ContentButtonMetricBuilder.make(this.entity.contentButtonMetric, this.dto);
   }
 }

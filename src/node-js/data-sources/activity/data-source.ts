@@ -6,7 +6,7 @@ import { Activity } from '@src/entities/activity/type';
 import { ActivitySearchDto } from './dto';
 
 export class ActivityDataSource extends pickRequestDataSource<
-  'search',
+  'search' | 'get',
   Activity,
   { params: ActivitySearchDto },
   PaginationResponse<Activity>

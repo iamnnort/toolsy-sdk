@@ -3,6 +3,7 @@ import { EntityDto } from '../type';
 import { DateBuilder } from '../__date';
 import { EnumBuilder } from '../__enum';
 import { StringBuilder } from '../__string';
+import { ProjectBuilder } from '../project/builder';
 import { VisitBuilder } from '../visit/builder';
 import { ClientBuilder } from '../client/builder';
 import { InvoiceBuilder } from '../invoice/builder';
@@ -42,6 +43,10 @@ export class ActivityEntity extends EntityEntity<Activity> {
 
   getPrevValueDate() {
     return DateBuilder.make(this.entity.prevValue, this.dto);
+  }
+
+  getProject() {
+    return ProjectBuilder.make(this.entity.project, this.dto);
   }
 
   getVisit() {

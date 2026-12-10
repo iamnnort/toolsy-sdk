@@ -1,11 +1,11 @@
 import { Notification } from '@src/entities/notification/type';
+import { Content } from '@src/entities/content/type';
 import { CreateDto, SearchDto, SearchField, UpdateDto } from '@src/types/dto';
 
 export type NotificationSearchDto = SearchDto<Notification, 'type' | 'event'> & {
   projectId?: SearchField<string>;
   productId?: SearchField<string>;
   funnelId?: SearchField<string>;
-  extended?: boolean;
 };
 
 export type NotificationCreateContentDto = {
@@ -43,6 +43,8 @@ export type NotificationCreateDto = CreateDto<
       }
   );
 
+export type NotificationUpdateContentDto = UpdateDto<Content, 'title' | 'text'>;
+
 export type NotificationUpdateDto = UpdateDto<
   Notification,
   | 'name'
@@ -62,7 +64,9 @@ export type NotificationUpdateDto = UpdateDto<
   | 'priority'
   | 'hasContentProtection'
   | 'hasLinkPreview'
->;
+> & {
+  content?: NotificationUpdateContentDto;
+};
 
 export type NotificationPreviewDto = {
   clientId: string;

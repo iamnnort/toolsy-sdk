@@ -11,7 +11,7 @@ export type DialogNotificationSearchDto = SearchDto<DialogNotification, 'event' 
   clientMaxId?: SearchField<string>;
   replyToDialogNotificationId?: SearchField<string>;
   invoiceId?: SearchField<string>;
-  extended?: boolean;
+  questionAnswerId?: SearchField<string>;
 };
 
 export type DialogNotificationPreviewDto = {

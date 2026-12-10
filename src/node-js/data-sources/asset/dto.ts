@@ -3,7 +3,6 @@ import { CreateDto, SearchDto, SearchField, UpdateDto } from '@src/types/dto';
 
 export type AssetSearchDto = SearchDto<Asset, 'type' | 'provider'> & {
   contentId: SearchField<string>;
-  projectId?: SearchField<string>;
 };
 
 export type AssetCreateDto = CreateDto<

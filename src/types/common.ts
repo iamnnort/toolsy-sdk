@@ -41,6 +41,7 @@ export enum Timezones {
   ASIA_ALMATY = 'Asia/Almaty',
   ASIA_BAKU = 'Asia/Baku',
   ASIA_DUSHANBE = 'Asia/Dushanbe',
+  ASIA_KRASNOYARSK = 'Asia/Krasnoyarsk',
   ASIA_TASHKENT = 'Asia/Tashkent',
   EUROPE_BERLIN = 'Europe/Berlin',
   EUROPE_BUCHAREST = 'Europe/Bucharest',

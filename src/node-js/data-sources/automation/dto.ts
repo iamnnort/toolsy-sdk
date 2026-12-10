@@ -5,7 +5,6 @@ export type AutomationSearchDto = SearchDto<Automation, 'event' | 'action' | 'li
   projectId?: SearchField<string>;
   productId?: SearchField<string>;
   actionNotificationId?: SearchField<string>;
-  extended?: boolean;
 };
 
 export type AutomationCreateActionNotificationContentDto = {

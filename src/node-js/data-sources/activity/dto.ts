@@ -9,4 +9,6 @@ export type ActivitySearchDto = SearchDto<Activity, 'type'> & {
   paymentId?: SearchField<string>;
   refundId?: SearchField<string>;
   billingPlanId?: SearchField<string>;
+  broadcastHistoryId?: SearchField<string>;
+  broadcastId?: SearchField<string>;
 };

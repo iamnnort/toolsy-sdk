@@ -29,4 +29,5 @@ export enum VisitJoinStatuses {
   JOINED = 'joined',
   LEFT = 'left',
   KICKED = 'kicked',
+  REMOVED = 'removed',
 }

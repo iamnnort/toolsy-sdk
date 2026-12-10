@@ -1,4 +1,5 @@
 import { SubscriptionPlan } from '@src/entities/subscription-plan/type';
+import { Content } from '@src/entities/content/type';
 import { CreateDto, SearchDto, SearchField, SyncDto, UpdateDto, UpdateField } from '@src/types/dto';
 
 export type SubscriptionPlanSearchDto = SearchDto<
@@ -7,7 +8,7 @@ export type SubscriptionPlanSearchDto = SearchDto<
 > & {
   projectId?: SearchField<string>;
   productId?: SearchField<string>;
-  extended?: boolean;
+  promoCodeId?: SearchField<string>;
 };
 
 export type SubscriptionPlanCreateDto = CreateDto<
@@ -29,6 +30,8 @@ export type SubscriptionPlanCreateDto = CreateDto<
   currencyId: string;
 };
 
+export type SubscriptionPlanUpdateContentDto = UpdateDto<Content, 'title' | 'text'>;
+
 export type SubscriptionPlanUpdateDto = UpdateDto<
   SubscriptionPlan,
   | 'name'
@@ -47,6 +50,7 @@ export type SubscriptionPlanUpdateDto = UpdateDto<
   | 'priority'
 > & {
   currencyId?: UpdateField<string>;
+  content?: SubscriptionPlanUpdateContentDto;
 };
 
 export type SubscriptionPlanSyncDto = SyncDto;

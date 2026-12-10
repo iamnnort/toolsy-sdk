@@ -7,6 +7,7 @@ import { BotProviderBuilder } from '../__bot-provider';
 import { StringBuilder } from '../__string';
 import { NumberBuilder } from '../__number';
 import { EnumBuilder } from '../__enum';
+import { CurrencyBuilder } from '../currency/builder';
 
 export class ProjectEntity extends EntityEntity<Project> {
   constructor(entity?: Partial<Project>, entityDto: EntityDto = {}) {
@@ -23,6 +24,18 @@ export class ProjectEntity extends EntityEntity<Project> {
 
   getPriority() {
     return NumberBuilder.make(this.entity.priority);
+  }
+
+  getLanguage() {
+    return EnumBuilder.make(this.entity.language);
+  }
+
+  getTimezone() {
+    return EnumBuilder.make(this.entity.timezone);
+  }
+
+  getCurrency() {
+    return CurrencyBuilder.make(this.entity.currency, this.dto);
   }
 
   hasBot() {

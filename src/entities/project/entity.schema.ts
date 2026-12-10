@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { entitySchema, localeEntitySchema } from '../__entity/entity.schema';
 import { ProjectLifecycles, ProjectStatuses } from './type';
+import { currencySchema } from '../currency/entity.schema';
 
 export const projectSchema = entitySchema.extend({
   ...localeEntitySchema.shape,
@@ -14,4 +15,5 @@ export const projectSchema = entitySchema.extend({
   botMaxId: z.string().nullable().catch(null),
   botMaxUsername: z.string().nullable().catch(null),
   botMaxName: z.string().nullable().catch(null),
+  currency: currencySchema.catch(() => currencySchema.parse({})),
 });

@@ -16,5 +16,5 @@ export type BillingPlanSearchDto = SearchDto<BillingPlan, 'status'> & {
 };
 
 export type BillingPlanRescheduleDto = {
-  nextChargeAt: string;
+  scheduledAt: string;
 };

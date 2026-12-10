@@ -1,14 +1,26 @@
 import { Entity } from '../__entity/type';
 import { Content } from '../content/type';
+import { Currency } from '../currency/type';
 import { Project } from '../project/type';
 
 export type PaymentSystem = Entity & {
   name: string;
   provider: PaymentSystemProviders;
-  taxation: TaxationSystems;
+  taxation: Taxations;
   vat: Vats;
+  priority: number;
+  providerSuccessUrl: string;
+  providerFailUrl: string;
+  providerHasRecurringMethodFilter: boolean;
+  providerTokenParameters: string[];
+  cryptoNetwork: CryptoNetworks;
+  target: PaymentSystemTargets;
+  hasRecurringCharge: boolean;
   content: Content;
+  requestReceiptContent: Content;
+  submitReceiptContent: Content;
   project: Project;
+  currency: Currency | null;
 };
 
 export enum PaymentSystemProviders {
@@ -44,7 +56,7 @@ export enum PaymentSystemProviders {
   YOOMONEY = 'yoomoney',
 }
 
-export enum TaxationSystems {
+export enum Taxations {
   ENVD = 'envd',
   ESN = 'esn',
   NPD = 'npd',
@@ -66,3 +78,20 @@ export enum Vats {
   VAT5 = 'vat5',
   VAT7 = 'vat7',
 }
+
+export enum CryptoNetworks {
+  TRC20 = 'trc20',
+  ERC20 = 'erc20',
+  BEP20 = 'bep20',
+  SOL = 'sol',
+}
+
+export enum PaymentSystemTargets {
+  URL = 'url',
+  WEB_APP = 'web_app',
+}
+
+export type PaymentSystemProviderConfig = {
+  currencies: Currency[];
+  webhookUrl?: string;
+};

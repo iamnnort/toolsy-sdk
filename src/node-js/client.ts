@@ -4,11 +4,20 @@ import {
   AssetDataSource,
   AutomationDataSource,
   BillingPlanDataSource,
+  BillingPlanCycleDataSource,
+  BroadcastDataSource,
+  BroadcastHistoryDataSource,
+  BroadcastHistoryMetricDataSource,
+  BroadcastHistoryNotificationDataSource,
   ClientDataSource,
   CommandDataSource,
   ContentButtonActionDataSource,
   ContentButtonDataSource,
-  ContentDataSource,
+  ContentButtonMetricDataSource,
+  ContentButtonInteractionDataSource,
+  FilterDataSource,
+  FilterTargetDataSource,
+  FilterVisitTargetDataSource,
   CurrencyDataSource,
   DialogDataSource,
   DialogNotificationDataSource,
@@ -19,6 +28,7 @@ import {
   AccessPolicyDataSource,
   QuestionDataSource,
   QuestionAnswerDataSource,
+  DocumentDataSource,
   FieldDataSource,
   NotificationDataSource,
   PaymentDataSource,
@@ -45,14 +55,24 @@ export class ToolsyClient {
   automation: AutomationDataSource;
 
   billingPlan: BillingPlanDataSource;
+  billingPlanCycle: BillingPlanCycleDataSource;
+
+  broadcast: BroadcastDataSource;
+
+  broadcastHistory: BroadcastHistoryDataSource;
+  broadcastHistoryMetric: BroadcastHistoryMetricDataSource;
+  broadcastHistoryNotification: BroadcastHistoryNotificationDataSource;
 
   client: ClientDataSource;
 
   command: CommandDataSource;
 
-  content: ContentDataSource;
-
   contentButton: ContentButtonDataSource;
+  contentButtonMetric: ContentButtonMetricDataSource;
+  contentButtonInteraction: ContentButtonInteractionDataSource;
+  filter: FilterDataSource;
+  filterTarget: FilterTargetDataSource;
+  filterVisitTarget: FilterVisitTargetDataSource;
 
   contentButtonAction: ContentButtonActionDataSource;
 
@@ -78,6 +98,7 @@ export class ToolsyClient {
 
   questionAnswer: QuestionAnswerDataSource;
 
+  document: DocumentDataSource;
   field: FieldDataSource;
 
   payment: PaymentDataSource;
@@ -115,10 +136,19 @@ export class ToolsyClient {
     this.asset = new AssetDataSource(config);
     this.automation = new AutomationDataSource(config);
     this.billingPlan = new BillingPlanDataSource(config);
+    this.billingPlanCycle = new BillingPlanCycleDataSource(config);
+    this.broadcast = new BroadcastDataSource(config);
+    this.broadcastHistory = new BroadcastHistoryDataSource(config);
+    this.broadcastHistoryMetric = new BroadcastHistoryMetricDataSource(config);
+    this.broadcastHistoryNotification = new BroadcastHistoryNotificationDataSource(config);
     this.client = new ClientDataSource(config);
     this.command = new CommandDataSource(config);
-    this.content = new ContentDataSource(config);
     this.contentButton = new ContentButtonDataSource(config);
+    this.contentButtonMetric = new ContentButtonMetricDataSource(config);
+    this.contentButtonInteraction = new ContentButtonInteractionDataSource(config);
+    this.filter = new FilterDataSource(config);
+    this.filterTarget = new FilterTargetDataSource(config);
+    this.filterVisitTarget = new FilterVisitTargetDataSource(config);
     this.contentButtonAction = new ContentButtonActionDataSource(config);
     this.currency = new CurrencyDataSource(config);
     this.dialog = new DialogDataSource(config);
@@ -131,6 +161,7 @@ export class ToolsyClient {
     this.accessPolicy = new AccessPolicyDataSource(config);
     this.question = new QuestionDataSource(config);
     this.questionAnswer = new QuestionAnswerDataSource(config);
+    this.document = new DocumentDataSource(config);
     this.field = new FieldDataSource(config);
     this.payment = new PaymentDataSource(config);
     this.paymentSystem = new PaymentSystemDataSource(config);

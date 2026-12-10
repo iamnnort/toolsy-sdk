@@ -8,6 +8,10 @@ export type QuestionAnswerSearchDto = SearchDto<QuestionAnswer, 'isCorrect' | 's
   notificationId?: SearchField<string>;
   notificationType?: SearchField<NotificationTypes>;
   visitId?: SearchField<string>;
+  clientId?: SearchField<string>;
+  clientTgId?: SearchField<string>;
+  clientMaxId?: SearchField<string>;
+  marketingProgramId?: SearchField<string>;
 };
 
 export type QuestionAnswerPreviewDto = {

@@ -31,6 +31,8 @@ export const apiConfig = () => {
         default: 'payment-systems',
         subscriptionPlan: 'subscription-plans',
         donate: 'donates',
+        config: 'config',
+        toggleRecurringCharge: 'toggle-recurring-charge',
       },
       automation: {
         default: 'automations',
@@ -38,15 +40,42 @@ export const apiConfig = () => {
       },
       billingPlan: {
         default: 'billing-plans',
-        cycle: 'cycles',
         cancel: 'cancel',
         reschedule: 'reschedule',
       },
+      billingPlanCycle: {
+        default: 'billing-plan-cycles',
+      },
+      broadcast: {
+        default: 'broadcasts',
+        preview: 'preview',
+        metric: 'metrics',
+        audience: 'audience',
+        copy: 'copy',
+      },
+      filter: {
+        default: 'filters',
+      },
+      filterTarget: {
+        default: 'filter-targets',
+      },
+      filterVisitTarget: {
+        default: 'filter-visit-targets',
+      },
+      broadcastHistory: {
+        default: 'broadcast-histories',
+        cancel: 'cancel',
+        preview: 'preview',
+        reschedule: 'reschedule',
+      },
+      broadcastHistoryMetric: {
+        default: 'broadcast-history-metrics',
+      },
+      broadcastHistoryNotification: {
+        default: 'broadcast-history-notifications',
+      },
       command: {
         default: 'commands',
-      },
-      content: {
-        default: 'contents',
       },
       asset: {
         default: 'assets',
@@ -62,6 +91,12 @@ export const apiConfig = () => {
       contentButton: {
         default: 'content-buttons',
         tag: 'tags',
+      },
+      contentButtonMetric: {
+        default: 'content-button-metrics',
+      },
+      contentButtonInteraction: {
+        default: 'content-button-interactions',
       },
       contentButtonAction: {
         default: 'content-button-actions',
@@ -107,6 +142,9 @@ export const apiConfig = () => {
         review: 'review',
         preview: 'preview',
       },
+      document: {
+        default: 'documents',
+      },
       field: {
         default: 'fields',
       },
@@ -124,6 +162,7 @@ export const apiConfig = () => {
       },
       subscription: {
         default: 'subscriptions',
+        reschedule: 'reschedule',
       },
       tag: {
         default: 'tags',

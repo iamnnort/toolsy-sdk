@@ -6,6 +6,10 @@ export type InvoiceSearchDto = SearchDto<Invoice, 'status' | 'source'> & {
   billingPlanId?: SearchField<string>;
   productId?: SearchField<string>;
   subscriptionPlanId?: SearchField<string>;
+  contentButtonActionId?: SearchField<string>;
+  subscriptionPlanCycleId?: SearchField<string>;
+  subscriptionId?: SearchField<string>;
+  linkId?: SearchField<string>;
   donateId?: SearchField<string>;
   paymentSystemId?: SearchField<string>;
   promoCodeId?: SearchField<string>;

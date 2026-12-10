@@ -1,5 +1,6 @@
 import { Languages, Timezones } from '../../types/common';
 import { Entity } from '../__entity/type';
+import { Currency } from '../currency/type';
 
 export type Project = Entity & {
   status: ProjectStatuses;
@@ -14,10 +15,14 @@ export type Project = Entity & {
   botMaxName: string | null;
   language: Languages;
   timezone: Timezones;
+  currency: Currency;
 };
 
 export type ProjectMetrics = {
   visit: {
+    count: number;
+  };
+  activeVisit: {
     count: number;
   };
   recurringSubscription: {

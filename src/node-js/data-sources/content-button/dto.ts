@@ -3,10 +3,10 @@ import { CreateDto, SearchDto, SearchField, SyncDto, UpdateDto } from '@src/type
 
 export type ContentButtonSearchDto = SearchDto<ContentButton, 'type' | 'style'> & {
   contentId: SearchField<string>;
-  projectId?: SearchField<string>;
   productId?: SearchField<string>;
   subscriptionPlanId?: SearchField<string>;
   spaceId?: SearchField<string>;
+  chatId?: SearchField<string>;
 };
 
 export type ContentButtonCreateDto = CreateDto<
