@@ -20,6 +20,7 @@ export enum MediaTypes {
 }
 
 export enum Languages {
+  AR = 'ar',
   AZ = 'az',
   DE = 'de',
   EN = 'en',
