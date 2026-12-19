@@ -1,1 +1,8 @@
+branch=$(git symbolic-ref --short -q HEAD)
+
+if [ -n "$branch" ] && ! printf '%s\n' "$branch" | grep -Eq '^(dev|master|main)$|^(feature|bugfix)/TSY-[0-9]+([-_.].*)?$|^release/[0-9]+\.[0-9]+\.[0-9]+$'; then
+  echo "Branch name \"$branch\" is not allowed. Use feature/TSY-<number>, bugfix/TSY-<number> or release/<major>.<minor>.<patch> (dev, master and main are allowed too)." >&2
+  exit 1
+fi
+
 yarn lint-staged

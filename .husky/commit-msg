@@ -1,0 +1,6 @@
+message=$(grep -v '^#' "$1" | grep -m 1 -v '^[[:space:]]*$')
+
+if ! printf '%s\n' "$message" | grep -Eq '^TSY-[0-9]+: [^[:space:]]|^Merge |^Revert "'; then
+  echo "Commit message \"$message\" is not allowed. Use TSY-<number>: <description> (Merge and Revert messages are allowed too)." >&2
+  exit 1
+fi
