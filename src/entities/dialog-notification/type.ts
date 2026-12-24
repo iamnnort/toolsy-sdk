@@ -49,4 +49,5 @@ export enum DialogNotificationSendErrors {
   USER_REMOVED = 'user_removed',
   USER_NOT_FOUND = 'user_not_found',
   USER_VOICE_MESSAGE_RESTRICTED = 'user_voice_message_restricted',
+  PROVIDER_UNAVAILABLE = 'provider_unavailable',
 }
