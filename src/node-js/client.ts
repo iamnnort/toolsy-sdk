@@ -1,6 +1,12 @@
 import { ToolsyClientConfig } from './types';
 import {
   ActivityDataSource,
+  ApiKeyDataSource,
+  ApiEventDataSource,
+  ApiRequestDataSource,
+  ApiWebhookDataSource,
+  ApiWebhookKeyDataSource,
+  ApiWebhookNotificationDataSource,
   AssetDataSource,
   AutomationDataSource,
   BillingPlanDataSource,
@@ -50,6 +56,12 @@ import {
 
 export class ToolsyClient {
   activity: ActivityDataSource;
+  apiKey: ApiKeyDataSource;
+  apiEvent: ApiEventDataSource;
+  apiRequest: ApiRequestDataSource;
+  apiWebhook: ApiWebhookDataSource;
+  apiWebhookKey: ApiWebhookKeyDataSource;
+  apiWebhookNotification: ApiWebhookNotificationDataSource;
   asset: AssetDataSource;
 
   automation: AutomationDataSource;
@@ -133,6 +145,12 @@ export class ToolsyClient {
 
   constructor(config: ToolsyClientConfig) {
     this.activity = new ActivityDataSource(config);
+    this.apiKey = new ApiKeyDataSource(config);
+    this.apiEvent = new ApiEventDataSource(config);
+    this.apiRequest = new ApiRequestDataSource(config);
+    this.apiWebhook = new ApiWebhookDataSource(config);
+    this.apiWebhookKey = new ApiWebhookKeyDataSource(config);
+    this.apiWebhookNotification = new ApiWebhookNotificationDataSource(config);
     this.asset = new AssetDataSource(config);
     this.automation = new AutomationDataSource(config);
     this.billingPlan = new BillingPlanDataSource(config);

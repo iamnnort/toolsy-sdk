@@ -77,6 +77,27 @@ export const apiConfig = () => {
       command: {
         default: 'commands',
       },
+      apiKey: {
+        default: 'api-keys',
+        rotate: 'rotate',
+      },
+      apiEvent: {
+        default: 'api-events',
+      },
+      apiRequest: {
+        default: 'api-requests',
+      },
+      apiWebhook: {
+        default: 'api-webhooks',
+      },
+      apiWebhookKey: {
+        default: 'api-webhook-keys',
+        rotate: 'rotate',
+      },
+      apiWebhookNotification: {
+        default: 'api-webhook-notifications',
+        retry: 'retry',
+      },
       asset: {
         default: 'assets',
       },
